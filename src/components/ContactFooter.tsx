@@ -179,11 +179,13 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    const subject = `Kolaborasi Portfolio dari ${form.name.trim()}`;
-    const body = `${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`;
-    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    const waText = [
+      `Halo Farrel! Saya *${form.name.trim()}* (${form.email.trim()}).`,
+      "",
+      form.message.trim(),
+    ].join("\n");
+    const waUrl = `${PROFILE.phoneHref}?text=${encodeURIComponent(waText)}`;
+    window.open(waUrl, "_blank", "noopener,noreferrer");
 
     setSentNotice(true);
     setForm({ name: "", email: "", message: "" });
@@ -272,15 +274,15 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
 
                     <div className="form-actions">
                       <button type="submit" className="btn btn-primary">
-                        <span>Kirim Pesan</span>
+                        <span>Kirim via WhatsApp</span>
                         <Send className="h-4 w-4" />
                       </button>
                     </div>
 
                     {sentNotice && (
                       <div className="form-message" role="status">
-                        <strong>Aplikasi email dibuka!</strong> Silakan kirim
-                        pesanmu atau salin email langsung di kartu sebelah kanan.
+                        <strong>WhatsApp dibuka!</strong> Silakan tekan kirim di
+                        WhatsApp untuk menghubungi Farrel secara langsung.
                       </div>
                     )}
                   </form>

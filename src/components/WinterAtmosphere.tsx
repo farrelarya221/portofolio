@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { smoothScrollTo } from "./SmoothScroll";
 
 export const SNOW_GUST_EVENT = "snow-gust";
 export function triggerSnowGust() {
@@ -115,7 +116,7 @@ export function ScrollTopButton() {
       id="scrollTopBtn"
       aria-label="Scroll to top"
       tabIndex={show ? 0 : -1}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => smoothScrollTo(0)}
     >
       <ArrowUp className="h-4 w-4" />
     </button>

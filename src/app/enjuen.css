@@ -4396,7 +4396,8 @@ html.dark-mode .gl:before {
   overflow-x:auto;
   overflow-y:hidden;
   overscroll-behavior-x:contain;
-  scroll-snap-type:x mandatory;
+  scroll-snap-type:x proximity;
+  touch-action:pan-x pan-y;
   scroll-padding-inline:var(--gl-pad);
   padding:0 var(--gl-pad) 30px;
   scrollbar-width:thin;
@@ -7231,35 +7232,124 @@ html.dark-mode .ej-emblem {
   stroke-linejoin: round;
 }
 
+.ej-card-content {
+  width: 100%;
+}
+.ej-intro-title {
+  margin-bottom: 12px;
+}
+.ej-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 @media (max-width: 960px) {
   .ej-runway {
-    height: 320vh;
+    height: 300vh;
   }
   .ej-sticky {
     grid-template-columns: 1fr;
-    grid-template-rows: 42% 58%;
+    grid-template-rows: clamp(158px, 28dvh, 230px) minmax(0, 1fr);
   }
   .ej-viewport {
     order: 1;
   }
   .ej-shelf {
     order: 2;
-    padding: 14px 18px 18px;
+    min-height: 0;
+    padding: 12px 16px 14px;
+    gap: 8px;
   }
   .ej-shelf::after {
-    top: -32px;
+    top: -28px;
     bottom: auto;
     left: 0;
     right: 0;
     width: 100%;
-    height: 33px;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 40V22L14 8L30 24L47 4L64 26L81 2L98 22L111 10L120 22V40Z'/%3E%3C/svg%3E") 0 100% / 110px 33px repeat-x;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 40V22L14 8L30 24L47 4L64 26L81 2L98 22L111 10L120 22V40Z'/%3E%3C/svg%3E") 0 100% / 110px 33px repeat-x;
+    height: 29px;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 40V22L14 8L30 24L47 4L64 26L81 2L98 22L111 10L120 22V40Z'/%3E%3C/svg%3E") 0 100% / 100px 29px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cpath d='M0 40V22L14 8L30 24L47 4L64 26L81 2L98 22L111 10L120 22V40Z'/%3E%3C/svg%3E") 0 100% / 100px 29px repeat-x;
+  }
+  .ej-topbar {
+    gap: 6px;
+  }
+  .ej-km-badge {
+    font-size: 0.78rem;
+  }
+  .ej-km-num {
+    font-size: 1.25rem;
+  }
+  .ej-chapters {
+    gap: 5px;
+  }
+  .ej-chap-btn {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+  .ej-card-area {
+    min-height: 0;
+    margin: 0;
+    padding: 4px 0;
+    align-items: flex-start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ej-card-head {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
   }
   .ej-emblem {
-    width: 56px;
-    height: 56px;
-    font-size: 0.72rem;
-    margin-bottom: 8px;
+    width: 48px;
+    height: 48px;
+    border-width: 3px;
+    box-shadow: 4px 4px 0 var(--c, var(--au-teal));
+    margin-bottom: 0;
+  }
+  .ej-shelf .jr-where {
+    font-size: 0.76rem;
+    margin-bottom: 2px;
+  }
+  .ej-shelf .jr-years {
+    font-size: clamp(1.35rem, 5.6vw, 1.85rem);
+    margin-bottom: 4px;
+  }
+  .ej-shelf .ej-intro-title {
+    font-size: clamp(1.35rem, 5.6vw, 1.85rem);
+    margin-bottom: 2px;
+  }
+  .ej-shelf .jr-school {
+    font-size: 1.02rem;
+    margin-bottom: 2px;
+  }
+  .ej-shelf .jr-detail {
+    font-size: 0.8rem;
+  }
+  .ej-shelf .jr-desc {
+    margin-top: 8px;
+    max-width: none;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+  .ej-shelf .jr-facts {
+    margin-top: 8px;
+    gap: 5px 12px;
+  }
+  .ej-shelf .jr-facts li {
+    font-size: 0.76rem;
+  }
+  .ej-skip-btn {
+    padding: 6px 13px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ej-scroll-hint {
+    display: none;
   }
 }

@@ -51,8 +51,12 @@ export function CommandPalette({
         icon: "hash" as const,
         action: () => {
           onClose();
-          const el = document.querySelector(link.href);
-          el?.scrollIntoView({ behavior: "smooth" });
+          if (window.__lenis) {
+            window.__lenis.scrollTo(link.href, { offset: -84, duration: 1.2 });
+          } else {
+            const el = document.querySelector(link.href);
+            el?.scrollIntoView({ behavior: "smooth" });
+          }
         },
       })),
       {
@@ -250,7 +254,7 @@ export function CommandPalette({
               </kbd>
             </div>
 
-            <div className="max-h-80 overflow-y-auto p-2.5">
+            <div className="max-h-80 overflow-y-auto p-2.5" data-lenis-prevent>
               {filtered.length === 0 ? (
                 <div
                   className="py-10 text-center text-sm"

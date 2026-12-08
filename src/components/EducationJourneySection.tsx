@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Compass, GraduationCap, Sparkles } from "lucide-react";
 import { JOURNEY_STOPS, PROFILE } from "@/data/portfolio";
+import { smoothScrollTo } from "./SmoothScroll";
 import { GiantWord, SectMotif, WinterScene } from "./WinterAtmosphere";
 
 // Quadratic Bezier curve from Gemolong, Sragen (505, 162) -> past Solo/Merapi/Klaten (422, 376) -> Sleman, Yogyakarta (256, 548)
@@ -178,7 +179,7 @@ export function EducationJourneySection() {
     const navH = 80;
     const scrollable = Math.max(1, el.offsetHeight - (window.innerHeight - navH));
     const top = el.offsetTop - navH + scrollable * targets[chapterIndex];
-    window.scrollTo({ top, behavior: "smooth" });
+    smoothScrollTo(top);
   };
 
   const activeStop =
@@ -240,20 +241,21 @@ export function EducationJourneySection() {
             {/* Active Chapter Narrative */}
             <div className="ej-card-area">
               {activeStage === 0 ? (
-                <div>
-                  <div
-                    className="ej-emblem"
-                    style={{ "--c": "var(--au-violet)" } as React.CSSProperties}
-                  >
-                    <Compass className="h-8 w-8 text-[#02122F]" />
+                <div className="ej-card-content">
+                  <div className="ej-card-head">
+                    <div
+                      className="ej-emblem"
+                      style={{ "--c": "var(--au-violet)" } as React.CSSProperties}
+                    >
+                      <Compass className="h-7 w-7 text-[#02122F]" />
+                    </div>
+                    <div className="ej-card-head-text">
+                      <p className="jr-where">Jawa Tengah → D.I. Yogyakarta</p>
+                      <h3 className="jr-intro-big ej-intro-title">
+                        Dari Gemolong ke Yogyakarta
+                      </h3>
+                    </div>
                   </div>
-                  <p className="jr-where">Jawa Tengah → D.I. Yogyakarta</p>
-                  <h3
-                    className="jr-intro-big"
-                    style={{ marginBottom: "12px" }}
-                  >
-                    Dari Gemolong ke Yogyakarta
-                  </h3>
                   <p className="jr-desc">
                     Scroll ke bawah untuk mengikuti perjalanan pendidikan{" "}
                     <strong>{PROFILE.shortName}</strong> sejauh{" "}
@@ -276,28 +278,34 @@ export function EducationJourneySection() {
                 activeStop && (
                   <div
                     key={activeStop.id}
+                    className="ej-card-content"
                     style={{ "--c": activeStop.tint } as React.CSSProperties}
                   >
-                    <div className="ej-emblem">
-                      {activeStage === 2 ? (
-                        <img
-                          src={PROFILE.avatar}
-                          alt={PROFILE.fullName}
-                          className="h-full w-full object-cover object-[50%_22%]"
-                        />
-                      ) : activeStage === 1 ? (
-                        <GraduationCap className="h-8 w-8 text-[#02122F]" />
-                      ) : (
-                        <Sparkles className="h-8 w-8 text-[#02122F]" />
-                      )}
+                    <div className="ej-card-head">
+                      <div className="ej-emblem">
+                        {activeStage === 2 ? (
+                          <img
+                            src={PROFILE.avatar}
+                            alt={PROFILE.fullName}
+                            className="h-full w-full object-cover object-[50%_22%]"
+                          />
+                        ) : activeStage === 1 ? (
+                          <GraduationCap className="h-7 w-7 text-[#02122F]" />
+                        ) : (
+                          <Sparkles className="h-7 w-7 text-[#02122F]" />
+                        )}
+                      </div>
+
+                      <div className="ej-card-head-text">
+                        <p className="jr-where">{activeStop.where}</p>
+                        <p className="jr-years">
+                          <time>{activeStop.period}</time>
+                        </p>
+                        <h3 className="jr-school">{activeStop.school}</h3>
+                        <p className="jr-detail">{activeStop.detail}</p>
+                      </div>
                     </div>
 
-                    <p className="jr-where">{activeStop.where}</p>
-                    <p className="jr-years">
-                      <time>{activeStop.period}</time>
-                    </p>
-                    <h3 className="jr-school">{activeStop.school}</h3>
-                    <p className="jr-detail">{activeStop.detail}</p>
                     <p className="jr-desc">{activeStop.description}</p>
 
                     <ul className="jr-facts" aria-label="Sorotan singkat">
@@ -310,12 +318,12 @@ export function EducationJourneySection() {
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-3">
+            <div className="ej-footer-bar">
               <a href="#projects" className="ej-skip-btn">
                 <span>Lanjut ke Proyek</span>
                 <ChevronDown className="h-4 w-4" />
               </a>
-              <span className="font-mono text-xs opacity-70">
+              <span className="ej-scroll-hint font-mono text-xs opacity-70">
                 Scroll untuk menerbangkan pesawat ✈
               </span>
             </div>

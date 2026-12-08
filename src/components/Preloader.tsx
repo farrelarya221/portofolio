@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { PRELOADER_LINES, PROFILE } from "@/data/portfolio";
 import { triggerSnowGust } from "./WinterAtmosphere";
 
-const INTRO_SEEN_KEY = "farrel-intro-seen";
 export const INTRO_DONE_EVENT = "intro:done";
 
 function paintFrostGlass(
@@ -100,10 +99,7 @@ export function Preloader() {
 
   useEffect(() => {
     try {
-      if (
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        sessionStorage.getItem(INTRO_SEEN_KEY) === "1"
-      ) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setStage("done");
       }
     } catch {
@@ -185,11 +181,6 @@ export function Preloader() {
   // Notify Hero snow globe once intro finishes
   useEffect(() => {
     if (stage === "done" && splashRemoved) {
-      try {
-        sessionStorage.setItem(INTRO_SEEN_KEY, "1");
-      } catch {
-        // ignore
-      }
       window.dispatchEvent(new Event(INTRO_DONE_EVENT));
     }
   }, [stage, splashRemoved]);

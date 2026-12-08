@@ -49,3 +49,8 @@ h6,
 .loader-msg {
   font-family: "Inter", system-ui, sans-serif;
 }
+
+/* Prevent native CSS smooth scroll from fighting Lenis RAF interpolation */
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}

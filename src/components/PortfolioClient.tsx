@@ -12,6 +12,7 @@ import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
 import { Preloader } from "./Preloader";
 import { ProjectsSection } from "./ProjectsSection";
+import { SmoothScroll } from "./SmoothScroll";
 import { Toast } from "./Toast";
 import {
   ReadingProgressBar,
@@ -82,6 +83,7 @@ export function PortfolioClient() {
 
   return (
     <>
+      <SmoothScroll />
       <Preloader />
 
       <a className="skip-link" href="#main">
