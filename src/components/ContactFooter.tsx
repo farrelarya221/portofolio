@@ -5,11 +5,12 @@ import {
   Check,
   Copy,
   Github,
+  GraduationCap,
   Instagram,
-  Layers,
   Linkedin,
   Mail,
   MapPin,
+  Phone,
   Send,
 } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
@@ -340,24 +341,41 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
 
                     <div className="ci-row">
                       <div className="ci-row-icon-wrap">
+                        <Phone className="h-4 w-4" />
+                      </div>
+                      <div className="ci-row-body">
+                        <span className="ci-row-label">Phone / WhatsApp</span>
+                        <a
+                          href={PROFILE.phoneHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="ci-row-value"
+                        >
+                          {PROFILE.phone}
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="ci-row">
+                      <div className="ci-row-icon-wrap">
                         <MapPin className="h-4 w-4" />
                       </div>
                       <div className="ci-row-body">
                         <span className="ci-row-label">Location</span>
                         <span className="ci-row-value">
-                          {PROFILE.location} · {PROFILE.timezoneLabel}
+                          {PROFILE.location} (Asal: {PROFILE.hometown})
                         </span>
                       </div>
                     </div>
 
                     <div className="ci-row">
                       <div className="ci-row-icon-wrap">
-                        <Layers className="h-4 w-4" />
+                        <GraduationCap className="h-4 w-4" />
                       </div>
                       <div className="ci-row-body">
-                        <span className="ci-row-label">Availability</span>
+                        <span className="ci-row-label">Campus</span>
                         <span className="ci-row-value">
-                          Frontend · Full-Stack · UI/UX Opportunities
+                          S1 Sistem Informasi · UPN &ldquo;Veteran&rdquo; Yogyakarta
                         </span>
                       </div>
                     </div>

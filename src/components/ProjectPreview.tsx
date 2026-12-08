@@ -22,6 +22,8 @@ export function ProjectPreview({ project }: ProjectPreviewProps) {
 
   return (
     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.07] bg-[#0B0D11] text-white transition-transform duration-500 ease-out group-hover:scale-[1.01]">
+      {project.previewKey === "atscraft" && <AtsCraftMockup />}
+      {project.previewKey === "minijogja" && <MiniJogjaMockup />}
       {project.previewKey === "terrapulse" && <TerraPulseMockup />}
       {project.previewKey === "pulsemarket" && <PulseMarketMockup />}
       {project.previewKey === "skripsiflow" && <SkripsiFlowMockup />}
@@ -29,6 +31,137 @@ export function ProjectPreview({ project }: ProjectPreviewProps) {
       {project.previewKey === "trashquest" && <TrashQuestMockup />}
       {project.previewKey === "rizkymotor" && <RizkyMotorMockup />}
       {project.previewKey === "simrs" && <SimrsMockup />}
+    </div>
+  );
+}
+
+function AtsCraftMockup() {
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#0B1324] via-[#0E172A] to-[#111C33] p-3.5">
+      <div className="flex items-center justify-between">
+        <span className="rounded border border-emerald-400/30 bg-emerald-400/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#3DFFA2]">
+          ATS SCORE 98%
+        </span>
+        <span className="font-mono text-[9px] text-sky-300">PDF · READY</span>
+      </div>
+
+      <div className="my-2 grid flex-1 grid-cols-12 gap-2.5">
+        {/* Form Editor */}
+        <div className="col-span-5 flex flex-col justify-between rounded-lg border border-white/10 bg-white/[0.04] p-2">
+          <div className="font-mono text-[8px] text-zinc-400">SECTIONS</div>
+          <div className="space-y-1">
+            {["Summary ✓", "Experience ✓", "Education ✓", "Skills ✓"].map(
+              (s) => (
+                <div
+                  key={s}
+                  className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[8px] text-emerald-300"
+                >
+                  {s}
+                </div>
+              )
+            )}
+          </div>
+        </div>
+
+        {/* Live CV Sheet Preview */}
+        <div className="col-span-7 flex flex-col justify-between rounded-lg border border-sky-300/30 bg-white/95 p-2.5 text-[#02122F] shadow-lg">
+          <div className="border-b border-slate-300 pb-1 text-center">
+            <div className="mx-auto h-2 w-3/4 rounded bg-[#02122F]" />
+            <div className="mx-auto mt-1 h-1 w-1/2 rounded bg-slate-400" />
+          </div>
+          <div className="space-y-1.5 py-1">
+            <div className="h-1.5 w-1/3 rounded bg-sky-700" />
+            <div className="h-1 w-full rounded bg-slate-300" />
+            <div className="h-1 w-5/6 rounded bg-slate-300" />
+            <div className="mt-1 h-1.5 w-2/5 rounded bg-sky-700" />
+            <div className="h-1 w-full rounded bg-slate-300" />
+          </div>
+          <div className="text-right font-mono text-[7px] font-bold text-emerald-700">
+            ATS-PARSEABLE ✓
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MiniJogjaMockup() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#121738] via-[#0B162C] to-[#1A1438] p-3.5">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,79,216,0.22),transparent_62%)]" />
+
+      <svg viewBox="0 0 280 165" className="h-full w-full" fill="none">
+        {/* Isometric 3D Mini Jogja Platform */}
+        <polygon
+          points="140,148 36,104 140,64 244,104"
+          fill="#162A4A"
+          stroke="#2EF2E0"
+          strokeWidth="1.6"
+        />
+        <polygon points="36,104 140,148 140,158 36,114" fill="#0B1930" />
+        <polygon points="244,104 140,148 140,158 244,114" fill="#081223" />
+
+        {/* Merapi Silhouette in background */}
+        <polygon
+          points="106,76 140,26 174,76"
+          fill="rgba(155,123,255,0.28)"
+          stroke="#9B7BFF"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M140 26 Q146 16 154 14"
+          stroke="rgba(255,255,255,0.5)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+
+        {/* Stylized Tugu Jogja Monument in 3D center */}
+        <rect
+          x="131"
+          y="88"
+          width="18"
+          height="22"
+          rx="1.5"
+          fill="#F5ECDD"
+          stroke="#02122F"
+          strokeWidth="1.5"
+        />
+        <polygon
+          points="127,88 153,88 148,80 132,80"
+          fill="#FF4FD8"
+          stroke="#02122F"
+          strokeWidth="1.3"
+        />
+        <rect
+          x="135"
+          y="64"
+          width="10"
+          height="16"
+          fill="#F5ECDD"
+          stroke="#02122F"
+          strokeWidth="1.3"
+        />
+        <polygon points="140,45 135,64 145,64" fill="#FFD166" />
+
+        {/* Mini trees & street grid */}
+        <line
+          x1="88"
+          y1="126"
+          x2="192"
+          y2="84"
+          stroke="rgba(46,242,224,0.35)"
+          strokeDasharray="3 3"
+        />
+        <circle cx="92" cy="100" r="6" fill="#3DFFA2" />
+        <circle cx="190" cy="106" r="6" fill="#3DFFA2" />
+      </svg>
+
+      <div className="absolute top-2.5 left-2.5 rounded-md border border-teal-400/30 bg-black/55 px-2 py-0.5 font-mono text-[9px] text-[#2EF2E0]">
+        3D · TUGU &amp; MERAPI
+      </div>
+      <div className="absolute right-2.5 bottom-2.5 rounded-md border border-pink-400/30 bg-black/55 px-2 py-0.5 font-mono text-[9px] text-[#FF4FD8]">
+        YOGYAKARTA
+      </div>
     </div>
   );
 }

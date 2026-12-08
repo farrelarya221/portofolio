@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Code2, ExternalLink, Hand, Palette, Smartphone } from "lucide-react";
+import { Code2, Compass, GraduationCap, Hand, Smartphone } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { INTRO_DONE_EVENT } from "./Preloader";
 import {
@@ -40,7 +40,7 @@ function useTypewriter(phrases: readonly string[]) {
       charIdx += erasing ? -1 : 1;
       setText(current.slice(0, charIdx));
 
-      let delay = erasing ? 42 : 88;
+      let delay = erasing ? 42 : 84;
       if (!erasing && charIdx === current.length) {
         erasing = true;
         delay = 1800;
@@ -78,7 +78,6 @@ export function HeroSection() {
     return () => window.clearTimeout(t);
   }, [shaking]);
 
-  // Shake automatically once intro finishes
   useEffect(() => {
     let t = 0;
     const schedule = () => {
@@ -157,30 +156,36 @@ export function HeroSection() {
           </p>
 
           <p className="hero-description">
-            <em>{PROFILE.tagline}</em> — Membangun aplikasi{" "}
-            <span className="hero-hl">web &amp; mobile</span> yang estetik,
-            interaktif, dan berperforma tinggi asal Indonesia 🇮🇩 dengan{" "}
+            Mahasiswa{" "}
+            <span className="hero-hl">
+              S1 Sistem Informasi UPN &ldquo;Veteran&rdquo; Yogyakarta
+            </span>{" "}
+            asal Gemolong yang antusias di bidang teknologi informasi,
+            pengembangan web &amp; mobile, serta manajemen proyek dengan{" "}
             <span className="hero-hl hero-hl--pink">
-              Next.js, TypeScript &amp; Flutter
+              TypeScript, JavaScript &amp; Dart
             </span>
             .
           </p>
 
           <div className="hero-buttons">
-            <a href="#projects" className="btn btn-primary" id="heroCtaProjects">
-              <span>Lihat Proyek ↓</span>
-            </a>
-            <a href="#contact" className="btn btn-secondary" id="heroCtaContact">
-              <span>Hubungi Saya</span>
+            <a
+              href="#education"
+              className="btn btn-primary"
+              id="heroCtaJourney"
+            >
+              <Compass className="h-4 w-4" />
+              <span>Journey 3D</span>
             </a>
             <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-cv"
+              href="#projects"
+              className="btn btn-secondary"
+              id="heroCtaProjects"
             >
-              <span>GitHub</span>
-              <ExternalLink className="h-4 w-4" />
+              <span>Lihat Proyek</span>
+            </a>
+            <a href="#contact" className="btn btn-cv" id="heroCtaContact">
+              <span>Hubungi Saya</span>
             </a>
           </div>
         </div>
@@ -234,12 +239,11 @@ export function HeroSection() {
               </span>
             </button>
 
-            {/* 3 Floating Neo-Brutalist Pop Tech Badges */}
             <div className="float-icon float-icon-1" aria-hidden="true">
-              <Code2 className="h-5 w-5" />
+              <GraduationCap className="h-5 w-5" />
             </div>
             <div className="float-icon float-icon-2" aria-hidden="true">
-              <Palette className="h-5 w-5" />
+              <Code2 className="h-5 w-5" />
             </div>
             <div className="float-icon float-icon-3" aria-hidden="true">
               <Smartphone className="h-5 w-5" />

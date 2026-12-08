@@ -5,20 +5,21 @@ import {
   Atom,
   Blocks,
   Braces,
+  Briefcase,
   Clock,
-  Code2,
   Cpu,
   Database,
   Figma,
-  Flame,
+  FileSpreadsheet,
   Globe,
-  Layers,
-  Palette,
-  Server,
+  GraduationCap,
+  MapPin,
+  Mic,
   Smartphone,
   Snowflake,
   Sparkles,
   Terminal,
+  Users,
   Wind,
   Zap,
 } from "lucide-react";
@@ -71,24 +72,23 @@ function renderBrickIcon(key: TechBrickItem["iconKey"]) {
       return <Figma className="h-5 w-5" />;
     case "supabase":
       return <Zap className="h-5 w-5" />;
-    case "nodejs":
-      return <Server className="h-5 w-5" />;
-    case "laravel":
     case "php":
       return <Blocks className="h-5 w-5" />;
     case "python":
     case "go":
       return <Terminal className="h-5 w-5" />;
-    case "postgres":
     case "mysql":
-    case "sqlite":
       return <Database className="h-5 w-5" />;
-    case "firebase":
-      return <Flame className="h-5 w-5" />;
-    case "bootstrap":
-      return <Layers className="h-5 w-5" />;
     case "cpp":
       return <Cpu className="h-5 w-5" />;
+    case "office":
+      return <FileSpreadsheet className="h-5 w-5" />;
+    case "speaking":
+      return <Mic className="h-5 w-5" />;
+    case "teamwork":
+      return <Users className="h-5 w-5" />;
+    case "pm":
+      return <Briefcase className="h-5 w-5" />;
   }
 }
 
@@ -114,17 +114,19 @@ function LiveWibPill() {
   return (
     <li>
       <Clock className="h-4 w-4 shrink-0" />
-      <span>Indonesia 🇮🇩 · {time} WIB</span>
+      <span>Sleman, Jogja · {time} WIB</span>
     </li>
   );
 }
 
 function AnimatedStatCard({
   target,
+  decimals = 0,
   suffix,
   label,
 }: {
   target: number;
+  decimals?: number;
   suffix: string;
   label: string;
 }) {
@@ -139,11 +141,11 @@ function AnimatedStatCard({
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           const start = performance.now();
-          const dur = 900;
+          const dur = 950;
           const step = (now: number) => {
             const p = Math.min(1, (now - start) / dur);
             const eased = 1 - Math.pow(1 - p, 3);
-            setVal(Math.round(target * eased));
+            setVal(target * eased);
             if (p < 1) frame = requestAnimationFrame(step);
           };
           frame = requestAnimationFrame(step);
@@ -159,11 +161,13 @@ function AnimatedStatCard({
     };
   }, [target]);
 
+  const formatted = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+
   return (
     <div ref={ref} className="asb-item">
       <div className="asb-num-wrap">
         <span className="counter asb-num" aria-hidden="true">
-          {val}
+          {formatted}
         </span>
         {suffix && (
           <span className="asb-sup" aria-hidden="true">
@@ -206,44 +210,41 @@ export function AboutSection() {
           <div className="about-bio about-bio--postcard">
             <span className="bio-stamp" aria-hidden="true">
               <Snowflake className="h-5 w-5" />
-              <span className="bio-stamp-city">INDONESIA</span>
+              <span className="bio-stamp-city">YOGYAKARTA</span>
             </span>
 
             <h3 className="about-bio-heading">
-              Designing with{" "}
-              <em className="about-bio-accent">empathy</em>, engineering with{" "}
-              <em className="about-bio-accent">precision</em>.
+              Dari <em className="about-bio-accent">Gemolong</em> merantau ke{" "}
+              <em className="about-bio-accent">Yogyakarta</em>.
             </h3>
 
             <p className="about-bio-p">
               Halo! Saya{" "}
-              <span className="text-hl">{PROFILE.fullName}</span> (akrab disapa{" "}
-              <strong>Farrel</strong>), seorang{" "}
+              <span className="text-hl">{PROFILE.fullName}</span>, mahasiswa{" "}
               <span className="text-hl-blue">
-                Frontend &amp; Full-Stack Developer
+                S1 Sistem Informasi UPN &ldquo;Veteran&rdquo; Yogyakarta
               </span>{" "}
-              sekaligus <span className="text-hl">UI/UX Designer</span> asal
-              Indonesia. Saya berfokus menyeimbangkan estetika antarmuka yang
-              bersih dan intuitif dengan{" "}
-              <span className="text-hl-blue">Logic &amp; Architecture</span>{" "}
-              yang kokoh di balik layar — mulai dari sistem desain di{" "}
-              <span className="text-hl">Figma</span> hingga aplikasi produksi
-              menggunakan{" "}
+              (<span className="text-hl">GPA 3.57</span>) yang tertarik pada
+              bidang teknologi informasi, pengembangan web &amp; mobile,
+              administrasi, dan manajemen proyek. Pengalaman aktif di
+              organisasi dan kepanitiaan kampus mengasah kemampuan{" "}
               <span className="text-hl-blue">
-                Next.js, TypeScript, Flutter, &amp; Supabase
-              </span>
-              .
+                komunikasi, kerja sama tim, kepemimpinan, serta pemecahan
+                masalah
+              </span>{" "}
+              — cepat beradaptasi, disiplin bekerja secara individu maupun tim,
+              dan selalu bersemangat mempelajari perkembangan dunia IT.
             </p>
 
             <ul className="bio-facts" aria-label="Quick facts">
+              <li>
+                <GraduationCap className="h-4 w-4 shrink-0" />
+                <span>S1 Sistem Informasi · GPA 3.57</span>
+              </li>
               <LiveWibPill />
               <li>
-                <Code2 className="h-4 w-4 shrink-0" />
-                <span>Web &amp; Mobile Full-Stack</span>
-              </li>
-              <li>
-                <Palette className="h-4 w-4 shrink-0" />
-                <span>UI/UX &amp; Design Systems</span>
+                <MapPin className="h-4 w-4 shrink-0" />
+                <span>Asal: Gemolong, Sragen</span>
               </li>
             </ul>
           </div>
@@ -251,17 +252,17 @@ export function AboutSection() {
           <AboutCrystalCanvas />
         </div>
 
-        {/* Igloo Ice-Brick Tech Stack Wall */}
+        {/* Igloo Ice-Brick Technical Skills & Competencies Wall */}
         <div id="stack" className="tech-stack-wrap">
           <h3 className="subsection-label">
             <Sparkles className="h-5 w-5" />
-            <span>Tech Stack &amp; Tools</span>
+            <span>Technical Skills &amp; Competencies</span>
           </h3>
 
           <div
             className="ice-wall"
             role="list"
-            aria-label="Technologies Farrel works with"
+            aria-label="Skills and technologies Farrel works with"
           >
             {rows.map((row, rowIdx) => (
               <div
@@ -299,6 +300,7 @@ export function AboutSection() {
             <AnimatedStatCard
               key={stat.label}
               target={stat.target}
+              decimals={stat.decimals}
               suffix={stat.suffix}
               label={stat.label}
             />

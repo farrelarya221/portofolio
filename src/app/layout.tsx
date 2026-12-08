@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://portofolio-farrel.vercel.app"
   ),
-  title: "Farrel Arya — Frontend, Full-Stack Developer & UI/UX Designer",
+  title: "Farrel Arya — S1 Sistem Informasi UPN Veteran Yogyakarta | Portfolio",
   description:
-    "Portfolio personal Muhammad Farrel Arya Anindya (Farrel). Frontend & Full-Stack Developer serta UI/UX Designer asal Indonesia yang membangun aplikasi web dan mobile dengan Next.js, TypeScript, dan Flutter.",
+    "Portfolio personal Muhammad Farrel Arya Anindya (Farrel) — Mahasiswa S1 Sistem Informasi UPN Veteran Yogyakarta (GPA 3.57) asal Gemolong yang membangun aplikasi web & mobile (TypeScript, JavaScript, Dart) serta aktif dalam kepanitiaan dan manajemen proyek.",
   keywords: [
     "Muhammad Farrel Arya Anindya",
     "Farrel Arya",

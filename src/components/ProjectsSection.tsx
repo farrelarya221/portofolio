@@ -4,8 +4,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
+  Box,
   CandlestickChart,
   ExternalLink,
+  FileCheck2,
   FileText,
   Github,
   Globe,
@@ -32,6 +34,10 @@ const CABIN_COLORS = [
 
 function renderCabinIcon(key: ProjectItem["previewKey"]) {
   switch (key) {
+    case "atscraft":
+      return <FileCheck2 className="h-4 w-4" />;
+    case "minijogja":
+      return <Box className="h-4 w-4" />;
     case "terrapulse":
       return <Globe className="h-4 w-4" />;
     case "pulsemarket":

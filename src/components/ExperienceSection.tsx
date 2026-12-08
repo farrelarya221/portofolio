@@ -2,13 +2,14 @@
 
 import React from "react";
 import { ChevronDown, Radio } from "lucide-react";
-import { PILLAR_STATIONS } from "@/data/portfolio";
+import { EXPERIENCE_STATIONS } from "@/data/portfolio";
 import { GiantWord, SectMotif, WinterScene } from "./WinterAtmosphere";
 
 const STATION_COLORS = [
   "var(--au-teal)",
   "var(--au-pink)",
   "var(--au-green)",
+  "var(--au-violet)",
 ];
 
 function AnemometerMast() {
@@ -31,29 +32,29 @@ function AnemometerMast() {
   );
 }
 
-export function PillarsSection() {
+export function ExperienceSection() {
   return (
     <section
-      id="pillars"
+      id="experience"
       className="experience"
-      aria-labelledby="pillars-title"
+      aria-labelledby="experience-title"
     >
       <WinterScene kind="icicles" />
       <SectMotif />
-      <GiantWord text="CORE PILLARS" reverse />
+      <GiantWord text="IN THE FIELD" reverse />
 
       <div className="container">
         <div className="section-header">
-          <h2 className="section-title" id="pillars-title">
-            3 Pilar Keahlian
+          <h2 className="section-title" id="experience-title">
+            Experience &amp; Organizations
           </h2>
         </div>
 
         <ol
-          className="ws-row ws-row--three"
-          aria-label="Tiga pilar keahlian utama Farrel"
+          className="ws-row"
+          aria-label="Pengalaman organisasi dan kerja lapangan Farrel"
         >
-          {PILLAR_STATIONS.map((item, idx) => (
+          {EXPERIENCE_STATIONS.map((item, idx) => (
             <li
               key={item.id}
               className="ws"
@@ -69,7 +70,7 @@ export function PillarsSection() {
                 <header className="ws-head">
                   <span className="ws-station">
                     <Radio
-                      className="h-4 w-4"
+                      className="h-4 w-4 shrink-0"
                       style={{
                         color: STATION_COLORS[idx % STATION_COLORS.length],
                       }}
@@ -102,8 +103,8 @@ export function PillarsSection() {
 
                 <details className="ws-log">
                   <summary>
-                    <span className="ws-log-open">Lihat detail</span>
-                    <span className="ws-log-close">Tutup detail</span>
+                    <span className="ws-log-open">Full log</span>
+                    <span className="ws-log-close">Close log</span>
                     <ChevronDown className="h-3.5 w-3.5" />
                   </summary>
                   <p className="ws-summary">{item.summary}</p>

@@ -6,9 +6,10 @@ import { AboutSection } from "./AboutSection";
 import { CertificationsSection } from "./CertificationsSection";
 import { CommandPalette } from "./CommandPalette";
 import { ContactFooter } from "./ContactFooter";
+import { EducationJourneySection } from "./EducationJourneySection";
+import { ExperienceSection } from "./ExperienceSection";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
-import { PillarsSection } from "./PillarsSection";
 import { Preloader } from "./Preloader";
 import { ProjectsSection } from "./ProjectsSection";
 import { Toast } from "./Toast";
@@ -100,8 +101,9 @@ export function PortfolioClient() {
       <main id="main" tabIndex={-1}>
         <HeroSection />
         <AboutSection />
-        <PillarsSection />
+        <EducationJourneySection />
         <ProjectsSection />
+        <ExperienceSection />
         <CertificationsSection />
         <ContactFooter copied={copied} onCopyEmail={handleCopyEmail} />
       </main>
