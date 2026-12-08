@@ -2,26 +2,14 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Atom,
-  Blocks,
-  Braces,
   Briefcase,
   Clock,
-  Cpu,
-  Database,
-  Figma,
-  FileSpreadsheet,
-  Globe,
   GraduationCap,
   MapPin,
   Mic,
-  Smartphone,
   Snowflake,
   Sparkles,
-  Terminal,
   Users,
-  Wind,
-  Zap,
 } from "lucide-react";
 import {
   ABOUT_STATS,
@@ -29,6 +17,7 @@ import {
   TECH_BRICKS,
   type TechBrickItem,
 } from "@/data/portfolio";
+import { TechBrandLogo } from "./BrandLogos";
 import {
   AboutCrystalCanvas,
   GiantWord,
@@ -55,41 +44,10 @@ function buildIglooRows<T>(items: T[]): T[][] {
 }
 
 function renderBrickIcon(key: TechBrickItem["iconKey"]) {
-  switch (key) {
-    case "nextjs":
-      return <Globe className="h-5 w-5" />;
-    case "react":
-      return <Atom className="h-5 w-5" />;
-    case "ts":
-    case "js":
-      return <Braces className="h-5 w-5" />;
-    case "tailwind":
-      return <Wind className="h-5 w-5" />;
-    case "flutter":
-    case "dart":
-      return <Smartphone className="h-5 w-5" />;
-    case "figma":
-      return <Figma className="h-5 w-5" />;
-    case "supabase":
-      return <Zap className="h-5 w-5" />;
-    case "php":
-      return <Blocks className="h-5 w-5" />;
-    case "python":
-    case "go":
-      return <Terminal className="h-5 w-5" />;
-    case "mysql":
-      return <Database className="h-5 w-5" />;
-    case "cpp":
-      return <Cpu className="h-5 w-5" />;
-    case "office":
-      return <FileSpreadsheet className="h-5 w-5" />;
-    case "speaking":
-      return <Mic className="h-5 w-5" />;
-    case "teamwork":
-      return <Users className="h-5 w-5" />;
-    case "pm":
-      return <Briefcase className="h-5 w-5" />;
-  }
+  if (key === "speaking") return <Mic className="h-5 w-5" />;
+  if (key === "teamwork") return <Users className="h-5 w-5" />;
+  if (key === "pm") return <Briefcase className="h-5 w-5" />;
+  return <TechBrandLogo iconKey={key} className="h-5 w-5" />;
 }
 
 function LiveWibPill() {

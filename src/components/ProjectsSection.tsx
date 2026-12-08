@@ -9,7 +9,6 @@ import {
   ExternalLink,
   FileCheck2,
   FileText,
-  Github,
   Globe,
   Hand,
   Hospital,
@@ -22,6 +21,7 @@ import {
   PROJECTS,
   type ProjectItem,
 } from "@/data/portfolio";
+import { GitHubBrandLogo } from "./BrandLogos";
 import { ProjectPreview } from "./ProjectPreview";
 import { GiantWord, SectMotif, WinterScene } from "./WinterAtmosphere";
 
@@ -313,7 +313,7 @@ export function ProjectsSection() {
                                 rel="noopener noreferrer"
                                 className="project-btn project-btn--github"
                               >
-                                <Github className="h-4 w-4" />
+                                <GitHubBrandLogo className="h-4 w-4" />
                                 <span>GitHub</span>
                               </a>
                             )}

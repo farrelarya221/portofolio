@@ -4,16 +4,17 @@ import React, { useState } from "react";
 import {
   Check,
   Copy,
-  Github,
   GraduationCap,
-  Instagram,
-  Linkedin,
   Mail,
   MapPin,
-  Phone,
-  Send,
 } from "lucide-react";
 import { NAV_LINKS, PROFILE } from "@/data/portfolio";
+import {
+  GetDesignInstagramLogo,
+  GetDesignLinkedInLogo,
+  GitHubBrandLogo,
+  WhatsAppBrandLogo,
+} from "./BrandLogos";
 import {
   FrostCorner,
   GiantWord,
@@ -275,7 +276,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                     <div className="form-actions">
                       <button type="submit" className="btn btn-primary">
                         <span>Kirim via WhatsApp</span>
-                        <Send className="h-4 w-4" />
+                        <WhatsAppBrandLogo className="h-4 w-4" />
                       </button>
                     </div>
 
@@ -343,7 +344,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
 
                     <div className="ci-row">
                       <div className="ci-row-icon-wrap">
-                        <Phone className="h-4 w-4" />
+                        <WhatsAppBrandLogo className="h-4 w-4" />
                       </div>
                       <div className="ci-row-body">
                         <span className="ci-row-label">Phone / WhatsApp</span>
@@ -392,7 +393,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                         rel="noopener noreferrer"
                         className="ci-social-pill"
                       >
-                        <Github className="h-4 w-4" />
+                        <GitHubBrandLogo className="h-4 w-4" />
                         <span>GitHub</span>
                       </a>
                       <a
@@ -401,7 +402,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                         rel="noopener noreferrer"
                         className="ci-social-pill ci-social-pill--linkedin"
                       >
-                        <Linkedin className="h-4 w-4" />
+                        <GetDesignLinkedInLogo className="h-4 w-4" />
                         <span>LinkedIn</span>
                       </a>
                       <a
@@ -410,7 +411,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                         rel="noopener noreferrer"
                         className="ci-social-pill ci-social-pill--insta"
                       >
-                        <Instagram className="h-4 w-4" />
+                        <GetDesignInstagramLogo className="h-4 w-4" />
                         <span>Instagram</span>
                       </a>
                     </div>
@@ -484,7 +485,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                   rel="noopener noreferrer"
                   aria-label="GitHub"
                 >
-                  <Github className="h-4 w-4" />
+                  <GitHubBrandLogo className="h-4 w-4" />
                 </a>
                 <a
                   href={PROFILE.socials.linkedin}
@@ -492,7 +493,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin className="h-4 w-4" />
+                  <GetDesignLinkedInLogo className="h-4 w-4" />
                 </a>
                 <a
                   href={PROFILE.socials.instagram}
@@ -500,7 +501,7 @@ export function ContactFooter({ copied, onCopyEmail }: ContactFooterProps) {
                   rel="noopener noreferrer"
                   aria-label="Instagram"
                 >
-                  <Instagram className="h-4 w-4" />
+                  <GetDesignInstagramLogo className="h-4 w-4" />
                 </a>
               </div>
             </div>
